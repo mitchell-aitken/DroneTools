@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drone Data Pre-Processing Web</title>
+  <style>
+    * { box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 10px;
+      background-color: #1e1e1e;
+      color: #fff;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00bcd4, #4caf50, #00bcd4);
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      position: relative;
+      transition: background-position 0.5s ease;
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+    h1::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #00bcd4, #4caf50, #00bcd4);
+      background-size: 200% auto;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    h1:hover { background-position: right center; }
+    h1:hover::after { transform: scaleX(1); }
+
+    header a {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: #4caf50;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    header a:hover { background: #45a049; }
+
+    #container {
+      display: flex;
+      height: calc(100vh - 100px);
+      overflow: hidden;
+    }
+    #leftPanel, #rightPanel { padding: 16px; overflow-y: auto; }
+    #leftPanel {
+      flex: 2;
+      background-color: #1e1e1e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #rightPanel { flex: 1; background-color: #fff; border-left: 1px solid #ccc; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .controls button {
+      font-size: 16px;
+      padding: 10px 16px;
+      border: none;
+      background-color: #4caf50;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .controls button:hover { background-color: #45a049; }
+
+    .inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+    .inputs input[type="text"] {
+      padding: 8px 10px;
+      border: 1px solid #999;
+      border-radius: 6px;
+      background: #2a2a2a;
+      color: #fff;
+    }
+    .inputs label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #333;
+      color: #ccc;
+      border: 1px solid #555;
+    }
+
+    #log {
+      white-space: pre-wrap;
+      background: #0b0f1c;
+      color: #dbe6ff;
+      padding: 12px;
+      border-radius: 12px;
+      min-height: 180px;
+      border: 1px solid #24304d;
+    }
+
+    @media (max-width: 900px) {
+      #container { flex-direction: column; height: auto; }
+      #leftPanel, #rightPanel { flex: none; }
+      header a { position: static; display: inline-block; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Drone Data Pre-Processing</h1>
+    <a href="laphelper.html" target="_blank">🧩 Lap Helper</a>
+  </header>
+
+  <div id="container">
+    <div id="leftPanel">
+      <div class="inputs">
+        <button id="pick" class="controls-button">Pick Folder</button>
+        <span id="picked" class="tag" hidden>no folder</span>
+      </div>
+      <div class="inputs">
+        <label><input type="checkbox" id="includeUpwind"> Include Upwind Data</label>
+        <label><input type="checkbox" id="allInOne"> All Sites in One Folder</label>
+        <label><input type="checkbox" id="createPpt"> Create PowerPoint</label>
+        <label>Client <input id="clientName" type="text" placeholder="TestFlights" /></label>
+      </div>
+      <div class="controls">
+        <button id="sortByDate" disabled>Sort by Date</button>
+        <button id="process" disabled>Process Data</button>
+      </div>
+    </div>
+
+    <div id="rightPanel">
+      <strong>Log</strong>
+      <div id="log"></div>
+    </div>
+  </div>
+
+  <script src="pptxgen.min.js"></script>
+  <script src="drone.js"></script>
+</body>
+</html>
